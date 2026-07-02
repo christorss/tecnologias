@@ -1,0 +1,132 @@
+{% extends "plantillaPrincipal.html" %}
+{% load static %}
+
+{% block contenido %}
+
+<div class="container mt-5 pt-5">
+
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-center">
+                <i class="bi bi-people-fill"></i> Listado de Técnicos
+            </h2>
+            <p class="text-center text-muted">
+                <i class="bi bi-gear-fill"></i> Gestión de personal técnico registrado
+            </p>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col text-end">
+            <a href="{% url 'nuevo_tecnico' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nuevo Técnico
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table id="tablaTecnicos" class="table table-bordered table-hover table-striped datatable">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th><i class="bi bi-hash"></i> ID</th>
+                        <th><i class="bi bi-person"></i> Nombres</th>
+                        <th><i class="bi bi-person-badge"></i> Apellido</th>
+                        <th><i class="bi bi-tools"></i> Especialidad</th>
+                        <th><i class="bi bi-telephone"></i> Teléfono</th>
+                        <th><i class="bi bi-envelope"></i> Email</th>
+                        <th><i class="bi bi-gear"></i> Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for tecnico in tecnicos %}
+                    <tr>
+                        <td>{{ tecnico.id }}</td>
+                        <td>{{ tecnico.nombres }}</td>
+                        <td>{{ tecnico.apellidos }}</td>
+                        <td>{{ tecnico.especialidad }}</td>
+                        <td>{{ tecnico.telefono }}</td>
+                        <td>{{ tecnico.correo }}</td>
+
+                        <td>
+                            <a href="{% url 'editar_tecnico' tecnico.id %}" class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil"></i> Editar
+                            </a>
+
+                            <button type="button" class="btn btn-danger btn-sm" 
+                                    onclick="confirmarEliminacion('{% url 'eliminar_tecnico' tecnico.id %}', '¿Estás seguro de eliminar al técnico {{ tecnico.nombres }} {{ tecnico.apellidos }}?')">
+                                <i class="bi bi-trash"></i> Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            <i class="bi bi-exclamation-circle"></i> No hay técnicos registrados
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+function confirmarEliminacion(url, mensaje) {
+    Swal.fire({
+        title: '¿Eliminar técnico?',
+        text: mensaje || '¿Estás seguro de eliminar este técnico?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    });
+    return false;
+}
+
+$(document).ready(function() {
+    $('#tablaTecnicos').DataTable({
+        order: [[0, 'desc']],
+        pageLength: 10,
+        lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "Todos"]],
+        language: {
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sSearch": "Buscar:",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            }
+        },
+        columnDefs: [
+            { orderable: false, targets: 6 }  // Columna de acciones NO ordenable
+        ]
+    });
+});
+</script>
+{% endblock %}

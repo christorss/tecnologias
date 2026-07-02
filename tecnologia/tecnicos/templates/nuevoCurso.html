@@ -1,0 +1,166 @@
+{% extends "./plantillaPrincipal.html" %}
+{% block contenido %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            <br>
+            <h1><b>Registrar Nuevo Curso</b></h1>
+            <hr>
+            
+            <form method="POST" id="form_nuevo_curso">
+                {% csrf_token %}
+                
+                
+                <b>Nombre del Curso:</b>
+                <input required minlength="3" maxlength="100" 
+                       placeholder="Ingrese el nombre del curso" 
+                       class="form-control" type="text" name="nombre">
+                <br>
+                
+                
+                <b>Instructor:</b>
+                <input required minlength="3" maxlength="100" 
+                       placeholder="Ingrese el nombre del instructor" 
+                       class="form-control" type="text" name="instructor">
+                <br>
+                
+                
+                <b>Horas:</b>
+                <input required min="1" max="1000" 
+                       placeholder="Ingrese el número de horas" 
+                       class="form-control" type="number" name="horas">
+                <br>
+                
+                
+               
+                <b>Estado:</b>
+                <select name="estado" class="form-select" required style="cursor: pointer;">
+                    <option value=""> Seleccione un estado</option>
+                    <option value="Activo">Activo</option>
+                    <option value="Finalizado">Finalizado</option>
+                </select>
+                <br>
+                
+                
+                <b>Fecha Inicio:</b>
+                <input required class="form-control" type="date" name="fecha_inicio">
+                <br>
+                
+                
+                <b>Fecha Fin:</b>
+                <input required class="form-control" type="date" name="fecha_fin">
+                <br>
+                
+                
+                <b>Descripción:</b>
+                <textarea required minlength="10" maxlength="500" 
+                          placeholder="Ingrese una descripción del curso" 
+                          class="form-control" rows="3" name="descripcion"></textarea>
+                <br>
+                
+                
+                <div class="text-center mt-3">
+                    <button class="btn btn-success" type="submit"> 
+                        <i class="bi bi-save"></i> Guardar Curso
+                    </button>
+                    
+                    <a href="{% url 'listado_cursos' %}" class="btn btn-secondary" style="margin-left: 10px;">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                </div>
+                <br>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+
+$("#form_nuevo_curso").validate({
+    rules: {
+        nombre: {
+            required: true,
+            minlength: 3,
+            maxlength: 100
+        },
+        instructor: {
+            required: true,
+            minlength: 3,
+            maxlength: 100
+        },
+        horas: {
+            required: true,
+            min: 1,
+            max: 1000,
+            digits: true
+        },
+        estado: {
+            required: true
+        },
+        fecha_inicio: {
+            required: true
+        },
+        fecha_fin: {
+            required: true
+        },
+        descripcion: {
+            required: true,
+            minlength: 10,
+            maxlength: 500
+        }
+    },
+    messages: {
+        nombre: {
+            required: "Por favor, ingrese el nombre del curso",
+            minlength: "El nombre debe tener al menos 3 caracteres",
+            maxlength: "El nombre no puede exceder 100 caracteres"
+        },
+        instructor: {
+            required: "Por favor, ingrese el nombre del instructor",
+            minlength: "El instructor debe tener al menos 3 caracteres",
+            maxlength: "El instructor no puede exceder 100 caracteres"
+        },
+        horas: {
+            required: "Por favor, ingrese el número de horas",
+            min: "Las horas deben ser al menos 1",
+            max: "Las horas no pueden exceder 1000",
+            digits: "Las horas deben ser un número válido"
+        },
+        estado: {
+            required: "Por favor, seleccione un estado"
+        },
+        fecha_inicio: {
+            required: "Por favor, seleccione la fecha de inicio"
+        },
+        fecha_fin: {
+            required: "Por favor, seleccione la fecha de fin"
+        },
+        descripcion: {
+            required: "Por favor, ingrese una descripción",
+            minlength: "La descripción debe tener al menos 10 caracteres",
+            maxlength: "La descripción no puede exceder 500 caracteres"
+        }
+    }
+
+});
+</script>
+
+<style>
+
+label.error {
+    color: red;
+    font-weight: normal;
+    display: block;
+    margin-top: 5px;
+}
+input.error, select.error {
+    border: 1px solid red !important;
+}
+</style>
+{% endblock %}

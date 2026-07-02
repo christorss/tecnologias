@@ -1,0 +1,130 @@
+{% extends "plantillaPrincipal.html" %}
+{% load static %}
+
+{% block contenido %}
+
+<div class="container mt-5">
+
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="text-center">
+                <i class="bi bi-book"></i> Listado de Cursos
+            </h2>
+            <p class="text-center text-muted">
+                <i class="bi bi-journal-text"></i> Gestión de cursos registrados
+            </p>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col text-end">
+            <a href="{% url 'nuevo_curso' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nuevo Curso
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th><i class="bi bi-hash"></i> ID</th>
+                        <th><i class="bi bi-book"></i> Nombre</th>
+                        <th><i class="bi bi-person"></i> Instructor</th>
+                        <th><i class="bi bi-clock"></i> Horas</th>
+                        <th><i class="bi bi-calendar-start"></i> Fecha Inicio</th>
+                        <th><i class="bi bi-calendar-end"></i> Fecha Fin</th>
+                        <th><i class="bi bi-toggle-on"></i> Estado</th>
+                        <th><i class="bi bi-gear"></i> Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for c in cursos %}
+                    <tr>
+                        <td>{{ c.id }}</td>
+                        <td>{{ c.nombre }}</td>
+                        <td>{{ c.instructor }}</td>
+                        <td>{{ c.horas }}</td>
+                        <td>{{ c.fecha_inicio }}</td>
+                        <td>{{ c.fecha_fin }}</td>
+
+                        <td>
+                            {% if c.estado == "Activo" %}
+                                <span class="badge bg-success">
+                                    <i class="bi bi-check-circle"></i> Activo
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger">
+                                    <i class="bi bi-x-circle"></i> Finalizado
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{% url 'editar_curso' c.id %}" 
+                                   class="btn btn-warning btn-sm" 
+                                   data-bs-toggle="tooltip" 
+                                   title="Editar curso">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+
+                                <button type="button" 
+                                        class="btn btn-danger btn-sm" 
+                                        data-bs-toggle="tooltip" 
+                                        title="Eliminar curso"
+                                        onclick="confirmarEliminacion('{% url 'eliminar_curso' c.id %}', '¿Estás seguro de eliminar el curso {{ c.nombre }}?')">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </button>
+                            </div>
+                        </td>
+                        
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">
+                            <i class="bi bi-exclamation-circle fs-1 d-block"></i>
+                            <span class="fs-5">No hay cursos registrados</span>
+                            <br>
+                            <a href="{% url 'nuevo_curso' %}" class="btn btn-primary mt-2">
+                                <i class="bi bi-plus-circle"></i> Agregar primer curso
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function confirmarEliminacion(url, mensaje) {
+    Swal.fire({
+        title: '¿Eliminar curso?',
+        text: mensaje || '¿Estás seguro de eliminar este curso?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    });
+    return false;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,206 @@
+{% extends "./plantillaPrincipal.html" %}
+{% block contenido %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            <br>
+            <h1><b>Registrar Nuevo Técnico</b></h1>
+            <hr>
+            
+            <form method="POST" id="form_nuevo_tecnico">
+                {% csrf_token %}
+                
+                <b>Cédula:</b>
+                <input required minlength="10" maxlength="10" 
+                       pattern="[0-9]{10}" 
+                       placeholder="Ingrese la cédula (10 dígitos)" 
+                       class="form-control" type="text" name="cedula">
+                <br>
+                
+                <b>Nombres:</b>
+                <input required minlength="3" maxlength="100" 
+                       pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" 
+                       placeholder="Ingrese los nombres" 
+                       class="form-control" type="text" name="nombres">
+                <br>
+                
+                <b>Apellidos:</b>
+                <input required minlength="3" maxlength="100" 
+                       pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" 
+                       placeholder="Ingrese los apellidos" 
+                       class="form-control" type="text" name="apellidos">
+                <br>
+                
+                <b>Correo:</b>
+                <input required email 
+                       placeholder="ejemplo@correo.com" 
+                       class="form-control" type="email" name="correo">
+                <br>
+                
+                <b>Teléfono:</b>
+                <input required minlength="9" maxlength="10" 
+                       pattern="[0-9]{9,10}" 
+                       placeholder="Ingrese el teléfono (9-10 dígitos)" 
+                       class="form-control" type="text" name="telefono">
+                <br>
+                
+                <b>Dirección:</b>
+                <input required minlength="5" maxlength="200" 
+                       placeholder="Ingrese la dirección completa" 
+                       class="form-control" type="text" name="direccion">
+                <br>
+                
+                <b>Especialidad:</b>
+                <select name="especialidad" class="form-control" required>
+                    <option value="">Seleccione una especialidad</option>
+                    <option value="Electrónica">Electrónica</option>
+                    <option value="Mecánica">Mecánica</option>
+                    <option value="Informática">Informática</option>
+                    <option value="Telecomunicaciones">Telecomunicaciones</option>
+                    <option value="Robótica">Robótica</option>
+                    <option value="Industrial">Industrial</option>
+                    <option value="Sistemas">Sistemas</option>
+                    <option value="Redes">Redes</option>
+                    <option value="Programación">Programación</option>
+                </select>
+                <br>
+                
+                <b>Institución:</b>
+                <input required minlength="3" maxlength="150" 
+                       placeholder="Ingrese la institución" 
+                       class="form-control" type="text" name="institucion">
+                <br>
+                
+                <button class="btn btn-success" type="submit"> 
+                    <i class="bi bi-save"></i> Guardar Técnico
+                </button>
+                
+                <a href="{% url 'listado_tecnicos' %}" style="margin-left: 10px; text-decoration: underline;">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+                <br>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+// Esperar a que el DOM esté listo
+$(document).ready(function() {
+    console.log("jQuery Validation iniciando...");
+    
+    // Verificar que jQuery Validation existe
+    if (typeof $.fn.validate === 'undefined') {
+        console.error('jQuery Validation NO está cargado');
+        return;
+    }
+    
+    $("#form_nuevo_tecnico").validate({
+        rules: {
+            cedula: {
+                required: true,
+                minlength: 10,
+                maxlength: 10,
+                digits: true
+            },
+            nombres: {
+                required: true,
+                minlength: 3,
+                maxlength: 100
+            },
+            apellidos: {
+                required: true,
+                minlength: 3,
+                maxlength: 100
+            },
+            correo: {
+                required: true,
+                email: true
+            },
+            telefono: {
+                required: true,
+                minlength: 9,
+                maxlength: 10,
+                digits: true
+            },
+            direccion: {
+                required: true,
+                minlength: 5,
+                maxlength: 200
+            },
+            especialidad: {
+                required: true
+            },
+            institucion: {
+                required: true,
+                minlength: 3,
+                maxlength: 150
+            }
+        },
+        messages: {
+            cedula: {
+                required: "Por favor, ingrese la cédula",
+                minlength: "La cédula debe tener 10 dígitos",
+                maxlength: "La cédula debe tener 10 dígitos",
+                digits: "La cédula solo debe contener números"
+            },
+            nombres: {
+                required: "Por favor, ingrese los nombres",
+                minlength: "Los nombres deben tener al menos 3 caracteres",
+                maxlength: "Los nombres no pueden exceder 100 caracteres"
+            },
+            apellidos: {
+                required: "Por favor, ingrese los apellidos",
+                minlength: "Los apellidos deben tener al menos 3 caracteres",
+                maxlength: "Los apellidos no pueden exceder 100 caracteres"
+            },
+            correo: {
+                required: "Por favor, ingrese el correo electrónico",
+                email: "Ingrese un correo electrónico válido"
+            },
+            telefono: {
+                required: "Por favor, ingrese el teléfono",
+                minlength: "El teléfono debe tener al menos 9 dígitos",
+                maxlength: "El teléfono no puede tener más de 10 dígitos",
+                digits: "El teléfono solo debe contener números"
+            },
+            direccion: {
+                required: "Por favor, ingrese la dirección",
+                minlength: "La dirección debe tener al menos 5 caracteres",
+                maxlength: "La dirección no puede exceder 200 caracteres"
+            },
+            especialidad: {
+                required: "Por favor, seleccione una especialidad"
+            },
+            institucion: {
+                required: "Por favor, ingrese la institución",
+                minlength: "La institución debe tener al menos 3 caracteres",
+                maxlength: "La institución no puede exceder 150 caracteres"
+            }
+        }
+        
+    });
+    
+    console.log("jQuery Validation iniciado correctamente");
+});
+</script>
+
+<style>
+/* Estilos para campos inválidos (igual que Estadio) */
+label.error {
+    color: red;
+    font-weight: normal;
+    display: block;
+    margin-top: 5px;
+}
+input.error, select.error {
+    border: 1px solid red !important;
+}
+</style>
+{% endblock %}

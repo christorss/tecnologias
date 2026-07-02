@@ -1,0 +1,121 @@
+{% extends "./plantillaPrincipal.html" %}
+{% block contenido %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            <br>
+            <h1><b>Registrar Nueva Participación</b></h1>
+            <hr>
+            
+            <form method="POST" id="form_nueva_participacion">
+                {% csrf_token %}
+                
+                
+                <b>Técnico:</b>
+                <select name="estudiante" class="form-select" required style="cursor: pointer;">
+                    <option value=""> Seleccione un técnico</option>
+                    {% for t in tecnicos %}
+                        <option value="{{ t.id }}">
+                            {{ t.nombres }} {{ t.apellidos }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+                
+               
+                <b>Curso:</b>
+                <select name="curso" class="form-select" required style="cursor: pointer;">
+                    <option value=""> Seleccione un curso</option>
+                    {% for c in cursos %}
+                        <option value="{{ c.id }}">
+                            {{ c.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+               
+                <b>Fecha:</b>
+                <input required class="form-control" type="date" name="fecha">
+                <br>
+                
+              
+                <b>Calificación:</b>
+                <input required min="0" max="10" step="0.1" 
+                       placeholder="Ingrese la calificación (0-10)" 
+                       class="form-control" type="number" name="calificacion">
+                <br>
+                
+             
+                <div class="text-center mt-3">
+                    <button class="btn btn-success" type="submit"> 
+                        <i class="bi bi-save"></i> Guardar Participación
+                    </button>
+                    
+                    <a href="{% url 'listado_participaciones' %}" class="btn btn-secondary" style="margin-left: 10px;">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                </div>
+                <br>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+$("#form_nueva_participacion").validate({
+    rules: {
+        estudiante: {
+            required: true
+        },
+        curso: {
+            required: true
+        },
+        fecha: {
+            required: true
+        },
+        calificacion: {
+            required: true,
+            min: 0,
+            max: 10,
+            number: true
+        }
+    },
+    messages: {
+        estudiante: {
+            required: "Por favor, seleccione un técnico"
+        },
+        curso: {
+            required: "Por favor, seleccione un curso"
+        },
+        fecha: {
+            required: "Por favor, seleccione la fecha"
+        },
+        calificacion: {
+            required: "Por favor, ingrese la calificación",
+            min: "La calificación mínima es 0",
+            max: "La calificación máxima es 10",
+            number: "Ingrese un número válido"
+        }
+    }
+});
+</script>
+
+<style>
+
+label.error {
+    color: red;
+    font-weight: normal;
+    display: block;
+    margin-top: 5px;
+}
+input.error, select.error {
+    border: 1px solid red !important;
+}
+</style>
+{% endblock %}

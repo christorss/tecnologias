@@ -1,0 +1,201 @@
+{% extends "./plantillaPrincipal.html" %}
+{% block contenido %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            <br>
+            <h1><b>Editar Técnico</b></h1>
+            <hr>
+            
+            <form method="POST" id="form_editar_tecnico">
+                {% csrf_token %}
+                
+                <input type="hidden" name="id" value="{{ tecnico.id }}">
+                
+                <b>Cédula:</b>
+                <input required minlength="10" maxlength="10" 
+                       pattern="[0-9]{10}" 
+                       placeholder="Ingrese la cédula (10 dígitos)" 
+                       class="form-control" type="text" name="cedula" 
+                       value="{{ tecnico.cedula }}">
+                <br>
+                
+                <b>Nombres:</b>
+                <input required minlength="3" maxlength="100" 
+                       pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" 
+                       placeholder="Ingrese los nombres" 
+                       class="form-control" type="text" name="nombres" 
+                       value="{{ tecnico.nombres }}">
+                <br>
+                
+                <b>Apellidos:</b>
+                <input required minlength="3" maxlength="100" 
+                       pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" 
+                       placeholder="Ingrese los apellidos" 
+                       class="form-control" type="text" name="apellidos" 
+                       value="{{ tecnico.apellidos }}">
+                <br>
+                
+                <b>Correo:</b>
+                <input required email 
+                       placeholder="ejemplo@correo.com" 
+                       class="form-control" type="email" name="correo" 
+                       value="{{ tecnico.correo }}">
+                <br>
+                
+                <b>Teléfono:</b>
+                <input required minlength="9" maxlength="10" 
+                       pattern="[0-9]{9,10}" 
+                       placeholder="Ingrese el teléfono (9-10 dígitos)" 
+                       class="form-control" type="text" name="telefono" 
+                       value="{{ tecnico.telefono }}">
+                <br>
+                
+                <b>Dirección:</b>
+                <input required minlength="5" maxlength="200" 
+                       placeholder="Ingrese la dirección completa" 
+                       class="form-control" type="text" name="direccion" 
+                       value="{{ tecnico.direccion }}">
+                <br>
+                
+                <b>Especialidad:</b>
+                <select name="especialidad" class="form-select" required style="cursor: pointer;">
+                    <option value=""> Seleccione una especialidad</option>
+                    <option value="Electrónica" {% if tecnico.especialidad == "Electrónica" %}selected{% endif %}>Electrónica</option>
+                    <option value="Mecánica" {% if tecnico.especialidad == "Mecánica" %}selected{% endif %}>Mecánica</option>
+                    <option value="Informática" {% if tecnico.especialidad == "Informática" %}selected{% endif %}>Informática</option>
+                    <option value="Telecomunicaciones" {% if tecnico.especialidad == "Telecomunicaciones" %}selected{% endif %}>Telecomunicaciones</option>
+                    <option value="Robótica" {% if tecnico.especialidad == "Robótica" %}selected{% endif %}>Robótica</option>
+                    <option value="Industrial" {% if tecnico.especialidad == "Industrial" %}selected{% endif %}>Industrial</option>
+                    <option value="Sistemas" {% if tecnico.especialidad == "Sistemas" %}selected{% endif %}>Sistemas</option>
+                    <option value="Redes" {% if tecnico.especialidad == "Redes" %}selected{% endif %}>Redes</option>
+                    <option value="Programación" {% if tecnico.especialidad == "Programación" %}selected{% endif %}>Programación</option>
+                </select>
+                <br>
+                
+                <b>Institución:</b>
+                <input required minlength="3" maxlength="150" 
+                       placeholder="Ingrese la institución" 
+                       class="form-control" type="text" name="institucion" 
+                       value="{{ tecnico.institucion }}">
+                <br>
+                
+                <div class="text-center mt-3">
+                    <button class="btn btn-warning" type="submit"> 
+                        <i class="bi bi-pencil"></i> Actualizar Técnico
+                    </button>
+                    
+                    <a href="{% url 'listado_tecnicos' %}" class="btn btn-secondary" style="margin-left: 10px;">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                </div>
+                <br>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$("#form_editar_tecnico").validate({
+    rules: {
+        cedula: {
+            required: true,
+            minlength: 10,
+            maxlength: 10,
+            digits: true
+        },
+        nombres: {
+            required: true,
+            minlength: 3,
+            maxlength: 100
+        },
+        apellidos: {
+            required: true,
+            minlength: 3,
+            maxlength: 100
+        },
+        correo: {
+            required: true,
+            email: true
+        },
+        telefono: {
+            required: true,
+            minlength: 9,
+            maxlength: 10,
+            digits: true
+        },
+        direccion: {
+            required: true,
+            minlength: 5,
+            maxlength: 200
+        },
+        especialidad: {
+            required: true
+        },
+        institucion: {
+            required: true,
+            minlength: 3,
+            maxlength: 150
+        }
+    },
+    messages: {
+        cedula: {
+            required: "Por favor, ingrese la cédula",
+            minlength: "La cédula debe tener 10 dígitos",
+            maxlength: "La cédula debe tener 10 dígitos",
+            digits: "La cédula solo debe contener números"
+        },
+        nombres: {
+            required: "Por favor, ingrese los nombres",
+            minlength: "Los nombres deben tener al menos 3 caracteres",
+            maxlength: "Los nombres no pueden exceder 100 caracteres"
+        },
+        apellidos: {
+            required: "Por favor, ingrese los apellidos",
+            minlength: "Los apellidos deben tener al menos 3 caracteres",
+            maxlength: "Los apellidos no pueden exceder 100 caracteres"
+        },
+        correo: {
+            required: "Por favor, ingrese el correo electrónico",
+            email: "Ingrese un correo electrónico válido"
+        },
+        telefono: {
+            required: "Por favor, ingrese el teléfono",
+            minlength: "El teléfono debe tener al menos 9 dígitos",
+            maxlength: "El teléfono no puede tener más de 10 dígitos",
+            digits: "El teléfono solo debe contener números"
+        },
+        direccion: {
+            required: "Por favor, ingrese la dirección",
+            minlength: "La dirección debe tener al menos 5 caracteres",
+            maxlength: "La dirección no puede exceder 200 caracteres"
+        },
+        especialidad: {
+            required: "Por favor, seleccione una especialidad"
+        },
+        institucion: {
+            required: "Por favor, ingrese la institución",
+            minlength: "La institución debe tener al menos 3 caracteres",
+            maxlength: "La institución no puede exceder 150 caracteres"
+        }
+    }
+});
+</script>
+
+<style>
+label.error {
+    color: red;
+    font-weight: normal;
+    display: block;
+    margin-top: 5px;
+}
+input.error, select.error {
+    border: 1px solid red !important;
+}
+</style>
+{% endblock %}

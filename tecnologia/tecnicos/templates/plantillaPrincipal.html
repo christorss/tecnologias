@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Sistema de Gestión de Técnicos">
+    <meta name="keywords" content="educación, técnicos, cursos, certificados">
+    
+    <title>Sistema de Gestión de Técnicos</title>
+    
+    <!-- Bootstrap CSS (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'assets/bootstrap/css/bootstrap.min.css' %}">
+    
+    <!-- Font Awesome (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'assets/fonts/font-awesome.min.css' %}">
+    
+    <!-- Bootstrap Icons (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'assets/bootstrap-icons/bootstrap-icons.css' %}">
+    
+    <!-- SweetAlert2 CSS (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'vendor/sweetalert2.min.css' %}">
+    
+    <!-- Owl Carousel (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/owlcarousel/css/owl.theme.css' %}">
+    
+    <!-- Mobile Menu (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'assets/css/jquery-simple-mobilemenu.css' %}">
+    
+    <!-- Magnific Popup (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}">
+    
+    <!-- Animate (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+    
+    <!-- Estilos propios (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    
+    <!-- DataTables CSS (LOCAL) -->
+    <link rel="stylesheet" href="{% static 'vendor/dataTables.bootstrap5.min.css' %}">
+</head>
+
+<body data-spy="scroll" data-offset="80">
+
+    <!-- START PRELOADER -->
+    <div class="preloaders">
+        <span class="loader"></span>
+    </div>
+    <!-- END PRELOADER -->
+
+    <!-- START NAVBAR -->
+    <div id="navigation" class="navbar-light bg-faded site-navigation navigation2">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-20 align-self-center">
+                    <div class="site-logo">
+                        <a href="{% url 'inicio' %}">
+                            <img src="{% static 'assets/img/logo.png' %}" alt="Logo">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-60 d-flex">
+                    <nav id="main-menu">
+                        <ul>
+                            <li><a href="{% url 'inicio' %}">Inicio</a></li>
+
+                            {% if user.groups.all.0.name == "Admin" %}
+                                <li><a href="{% url 'listado_tecnicos' %}">Técnicos</a></li>
+                                <li><a href="{% url 'listado_cursos' %}">Cursos</a></li>
+                            {% endif %}
+
+                            <li><a href="{% url 'listado_participaciones' %}">Participaciones</a></li>
+                            <li><a href="{% url 'certificado' %}">Certificado</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <div class="col-20 d-none d-xl-block text-end align-self-center">
+                    <a href="{% url 'logout' %}" class="header-btn">Cerrar Sesión</a>
+                </div>
+                
+                <ul class="mobile_menu">
+                    <li><a href="#">Home</a>
+                        <ul class="sub-menu">
+                            <li><a href="index.html">Home 01</a></li>
+                            <li><a href="index2.html">Home 02</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Course</a>
+                        <ul class="sub-menu">
+                            <li><a href="course.html">Course</a></li>
+                            <li><a href="course_details.html">Course Details</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Pages</a>
+                        <ul class="sub-menu">
+                            <li><a href="instructor.html">Instructor</a></li>
+                            <li><a href="ins_details.html">Instructor Details</a></li>
+                            <li><a href="pricing.html">Pricing Plan</a></li>
+                            <li><a href="faq.html">Faq Page</a></li>
+                            <li><a href="404.html">404</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="blog.html">Blog</a>
+                        <ul class="sub-menu">
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="blog_single.html">Blog Details</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- END NAVBAR -->
+
+    <!-- CONTENIDO PRINCIPAL -->
+    {% block contenido %}
+    {% endblock %}
+
+    <!-- START FOOTER -->
+    <div class="footer section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-sm-6 col-xs-12">
+                    <div class="single_footer">
+                        <a href="{% url 'inicio' %}">
+                            <img src="{% static 'assets/img/logo.png' %}" alt="">
+                        </a>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        <div class="social_profile">
+                            <ul>
+                                <li><a class="f_facebook" href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                <li><a class="f_twitter" href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                <li><a class="f_instagram" href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                                <li><a class="f_linkedin" href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-sm-6 col-xs-12">
+                    <div class="single_footer">
+                        <h4>About</h4>
+                        <ul>
+                            <li><a href="#">About us</a></li>
+                            <li><a href="#">Instructor Registration</a></li>
+                            <li><a href="#">Become A Teacher</a></li>
+                            <li><a href="#">All Instructors</a></li>
+                            <li><a href="#">Asked Question</a></li>
+                            <li><a href="#">Contact us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-sm-6 col-xs-12">
+                    <div class="single_footer">
+                        <h4>Popular Courses</h4>
+                        <ul>
+                            <li><a href="#">Development</a></li>
+                            <li><a href="#">Arts & design</a></li>
+                            <li><a href="#">Visual Design</a></li>
+                            <li><a href="#">Graphic Design</a></li>
+                            <li><a href="#">Code Inspection</a></li>
+                            <li><a href="#">Digital Marketing</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-sm-6 col-xs-12">
+                    <div class="single_footer">
+                        <h4>Contact Info</h4>
+                        <div class="sf_contact">
+                            <span class="ti-map"></span>
+                            <p>2570 Quadra Street Victoria Road, New York, Canada</p>
+                        </div>
+                        <div class="sf_contact">
+                            <span class="ti-mobile"></span>
+                            <p>+88 457 845 695</p>
+                        </div>
+                        <div class="sf_contact">
+                            <span class="ti-mobile"></span>
+                            <p><a href="tel:+88457845695">Contact Whatsapp</a></p>
+                        </div>
+                        <div class="sf_contact">
+                            <span class="ti-email"></span>
+                            <p>example@yourmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-sm-6 col-xs-12">
+                    <div class="single_footer">
+                        <h4>Download App</h4>
+                        <p>Download our app from app store and google play store.</p>
+                        <a href="#"><img src="{% static 'assets/img/google-play.jpg' %}" class="foot_img" alt=""></a>
+                        <a href="#"><img src="{% static 'assets/img/app-store.jpg' %}" class="foot_img" alt=""></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END FOOTER -->
+
+    <!-- START FOOTER COPYRIGHT -->
+    <div class="foot_copy">
+        <div class="footer_copyright">
+            <p>&copy; 2024. All Rights Reserved by <a href="https://bestwpware.com/">Bestwpware</a></p>
+        </div>
+    </div>
+    <!-- END FOOTER COPYRIGHT -->
+
+    <!-- ========================================== -->
+    <!-- ✅ SCRIPTS - ORDEN CORRECTO -->
+    <!-- ========================================== -->
+
+    <!-- 1. jQuery -->
+    <script src="{% static 'vendor/jquery.min.js' %}"></script>
+
+    <!-- 2. jQuery Validation -->
+    <script src="{% static 'vendor/jquery.validate.min.js' %}"></script>
+
+    <!-- 3. Bootstrap JS -->
+    <script src="{% static 'assets/bootstrap/js/bootstrap.min.js' %}"></script>
+
+    <!-- 4. Plugins -->
+    <script src="{% static 'assets/js/modernizr-2.8.3.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery-simple-mobilemenu.js' %}"></script>
+    <script src="{% static 'assets/owlcarousel/js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.inview.min.js' %}"></script>
+    <script src="{% static 'assets/js/scrolltopcontrol.js' %}"></script>
+    <script src="{% static 'assets/js/wow.min.js' %}"></script>
+    <script src="{% static 'assets/js/scripts.js' %}"></script>
+
+    <!-- 5. DataTables -->
+    <script src="{% static 'vendor/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'vendor/dataTables.bootstrap5.min.js' %}"></script>
+
+    <!-- 6. SweetAlert2 -->
+    <script src="{% static 'vendor/sweetalert2.all.min.js' %}"></script>
+
+    <!-- 7. Tu configuración -->
+    <script src="{% static 'js/datatable-config.js' %}"></script>
+
+    <!-- ⭐⭐⭐ 8. BLOQUE PARA SCRIPTS PERSONALIZADOS ⭐⭐⭐ -->
+    {% block scripts %}{% endblock %}
+
+    <!-- Mensajes con SweetAlert -->
+    {% if messages %}
+        {% for mensaje in messages %}
+            <script>
+                Swal.fire({
+                    title: 'CONFIRMACIÓN',
+                    icon: 'success',
+                    text: "{{ mensaje }}"
+                });
+            </script>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Ocultar preloader -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var preloader = document.querySelector('.preloaders');
+            if (preloader) {
+                preloader.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

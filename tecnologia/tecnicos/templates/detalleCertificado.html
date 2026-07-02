@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificado #00{{ p.id }}</title>
+    <style>
+        body {
+            background: white;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0;
+            padding: 40px;
+        }
+        .certificado {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header img {
+            height: 60px;
+            margin-bottom: 10px;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 5px 0;
+            letter-spacing: 2px;
+        }
+        .header h2 {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+        .contenido {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 10px 0;
+        }
+        .info {
+            flex: 1;
+            padding-right: 20px;
+        }
+        .info .fila {
+            display: flex;
+            padding: 4px 0;
+        }
+        .info .fila .etiqueta {
+            font-weight: bold;
+            width: 140px;
+        }
+        .info .fila .valor {
+            font-weight: normal;
+        }
+        .qr-lado {
+            text-align: center;
+            padding-left: 20px;
+            min-width: 120px;
+        }
+        .qr-lado small {
+            display: block;
+            font-size: 10px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+        .footer .firma {
+            font-size: 14px;
+            margin: 3px 0;
+        }
+        /* ✅ BOTÓN IMPRIMIR - OCULTO AL IMPRIMIR */
+        .btn-imprimir {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+        .btn-imprimir:hover {
+            background: #555;
+        }
+        @media print {
+            body { padding: 0; }
+            .certificado { padding: 20px; }
+            .btn-imprimir { display: none; }  /* ✅ OCULTA BOTÓN IMPRIMIR */
+        }
+    </style>
+    <script src="{% static 'js/qrcode.min.js' %}"></script>
+</head>
+<body>
+
+<div class="certificado">
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="{% static 'img/logo_utc.png' %}" alt="UTC" onerror="this.style.display='none'">
+        <h1>UNIVERSIDAD TÉCNICA DE COTOPAXI</h1>
+        <h2>CERTIFICADO DE PARTICIPACIÓN</h2>
+    </div>
+
+    <!-- INFO + QR -->
+    <div class="contenido">
+        <div class="info">
+            <div class="fila">
+                <span class="etiqueta">Certificado</span>
+                <span class="valor">#00{{ p.id }}</span>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">Técnico</span>
+                <span class="valor">{{ p.estudiante.nombres }} {{ p.estudiante.apellidos }}</span>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">Curso</span>
+                <span class="valor">{{ p.curso.nombre }}</span>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">Instructor</span>
+                <span class="valor">{{ p.curso.instructor }}</span>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">Fecha</span>
+                <span class="valor">{{ p.fecha }}</span>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">Calificación</span>
+                <span class="valor">{{ p.calificacion }}</span>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">Estado</span>
+                <span class="valor">
+                    {% if p.estado %}
+                        APROBADO
+                    {% else %}
+                        NO APROBADO
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+
+        <!-- QR -->
+        <div class="qr-lado">
+            <div id="qrCode"></div>
+            <small>ID: {{ p.id }}</small>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p class="firma">.......................................................</p>
+        <p class="firma"><b>FIRMA DE RESPONSABILIDAD</b></p>
+        <p class="firma"><b>COORDINACIÓN ACADÉMICA</b></p>
+    </div>
+
+  
+    <div style="text-align: center;">
+        <button class="btn-imprimir" onclick="window.print();">
+             Imprimir
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+window.onload = function() {
+    // Generar QR
+    var el = document.getElementById("qrCode");
+    if (el && typeof QRCode !== 'undefined') {
+        el.innerHTML = "";
+        var qrText = "CERTIFICADO #00{{ p.id }} | {{ p.estudiante.nombres }} {{ p.estudiante.apellidos }} | {{ p.curso.nombre }} | {{ p.fecha }} | {{ p.calificacion }} | {% if p.estado %}APROBADO{% else %}NO APROBADO{% endif %}";
+        new QRCode(el, {
+            text: qrText,
+            width: 120,
+            height: 120,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.L
+        });
+    }
+    
+    // ✅ AUTO IMPRIMIR SI VIENE DE LA LISTA (print=true)
+    var urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('print')) {
+        setTimeout(function() {
+            window.print();
+        }, 500);
+    }
+};
+</script>
+
+</body>
+</html>

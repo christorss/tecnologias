@@ -1,0 +1,132 @@
+{% extends "./plantillaPrincipal.html" %}
+{% block contenido %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3"></div>
+        <div class="col-md-6">
+            <br>
+            <h1><b>Editar Participación</b></h1>
+            <hr>
+            
+            <form method="POST" id="form_editar_participacion">
+                {% csrf_token %}
+                
+                <input type="hidden" name="id" value="{{ participacion.id }}">
+                
+                <b>Técnico:</b>
+                <select name="estudiante" class="form-select" required style="cursor: pointer;">
+                    <option value=""> Seleccione un técnico</option>
+                    {% for t in tecnicos %}
+                        <option value="{{ t.id }}" {% if t.id == participacion.estudiante.id %}selected{% endif %}>
+                            {{ t.nombres }} {{ t.apellidos }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+                
+                <b>Curso:</b>
+                <select name="curso" class="form-select" required style="cursor: pointer;">
+                    <option value=""> Seleccione un curso</option>
+                    {% for c in cursos %}
+                        <option value="{{ c.id }}" {% if c.id == participacion.curso.id %}selected{% endif %}>
+                            {{ c.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+                
+                <b>Fecha:</b>
+                <input required class="form-control" type="date" name="fecha" 
+                       value="{{ participacion.fecha|date:'Y-m-d' }}">
+                <br>
+                
+                <b>Calificación:</b>
+                <input required min="0" max="10" step="0.1" 
+                       placeholder="Ingrese la calificación (0-10)" 
+                       class="form-control" type="number" name="calificacion" 
+                       value="{{ participacion.calificacion }}">
+                <br>
+                
+                <b>Estado:</b>
+                <select name="estado" class="form-select" required style="cursor: pointer;">
+                    <option value="on" {% if participacion.estado %}selected{% endif %}>Activo</option>
+                    <option value="" {% if not participacion.estado %}selected{% endif %}>Inactivo</option>
+                </select>
+                <br>
+                
+                <div class="text-center mt-3">
+                    <button class="btn btn-warning" type="submit"> 
+                        <i class="bi bi-pencil"></i> Actualizar Participación
+                    </button>
+                    
+                    <a href="{% url 'listado_participaciones' %}" class="btn btn-secondary" style="margin-left: 10px;">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                </div>
+                <br>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$("#form_editar_participacion").validate({
+    rules: {
+        estudiante: {
+            required: true
+        },
+        curso: {
+            required: true
+        },
+        fecha: {
+            required: true
+        },
+        calificacion: {
+            required: true,
+            min: 0,
+            max: 10,
+            number: true
+        },
+        estado: {
+            required: true
+        }
+    },
+    messages: {
+        estudiante: {
+            required: "Por favor, seleccione un técnico"
+        },
+        curso: {
+            required: "Por favor, seleccione un curso"
+        },
+        fecha: {
+            required: "Por favor, seleccione la fecha"
+        },
+        calificacion: {
+            required: "Por favor, ingrese la calificación",
+            min: "La calificación mínima es 0",
+            max: "La calificación máxima es 10",
+            number: "Ingrese un número válido"
+        },
+        estado: {
+            required: "Por favor, seleccione un estado"
+        }
+    }
+});
+</script>
+
+<style>
+label.error {
+    color: red;
+    font-weight: normal;
+    display: block;
+    margin-top: 5px;
+}
+input.error, select.error {
+    border: 1px solid red !important;
+}
+</style>
+{% endblock %}

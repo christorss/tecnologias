@@ -1,0 +1,36 @@
+{% extends "./plantillaPrincipal.html" %}
+{% load static %}
+
+{% block contenido %}
+
+{% if request.resolver_match.url_name == 'inicio' %}
+
+<section class="home_bg hb_height"
+    style="background-image: url({% static 'assets/img/bg/home-bg2.jpg' %});
+           background-size:cover;
+           background-position:center center;">
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-6 col-sm-12 col-xs-12">
+                <div class="hero-text-img2">
+                    <img src="{% static 'assets/img/home-img1.png' %}" class="img-fluid">
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-sm-12 col-xs-12">
+                <div class="hero-text2 ht_top">
+                    <h1>Explora más de <span>5000+</span> programas universitarios</h1>
+                    <p>Encuentra carreras, universidades y oportunidades académicas.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}
